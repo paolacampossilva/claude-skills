@@ -13,8 +13,8 @@ Manter o mesmo visual em todo deck de sprint à mão é repetitivo. A skill só 
 ## Como funciona
 
 1. Recebe o conteúdo pronto e confere o que falta: número da sprint, nome do time, integrantes, orientadores e logos.
-2. Gera um script de build (com `pptxgenjs`, ou `python-pptx` se a skill `pptx` não estiver instalada) seguindo `references/design-system.md`. Capa e agradecimentos têm layout fixo e nunca são redesenhados.
-3. Valida o arquivo, confere estouro de texto e colisão de cards, e salva o `.pptx` junto do script de build, para ajustes futuros regenerarem no lugar.
+2. Gera um script de build (com `pptxgenjs`, ou `python-pptx` se a skill `pptx` não estiver instalada) seguindo `references/design-system.md`. Capa e agradecimentos têm layout fixo e nunca são redesenhados. As fontes são grandes, para projeção, com uma linha de 3 ou 4 cards por slide.
+3. Valida o arquivo, confere estouro de texto e colisão de cards (no macOS, renderizando pelo Keynote quando instalado), e salva o `.pptx` junto do script de build, para ajustes futuros regenerarem no lugar.
 
 ## Entrada esperada
 
@@ -51,8 +51,8 @@ Keeping the same look in every sprint deck by hand is repetitive. The skill only
 ## How it works
 
 1. Takes the finished content and checks what is missing: sprint number, team name, members, advisors and logos.
-2. Generates a build script (with `pptxgenjs`, or `python-pptx` if the `pptx` skill is not installed) following `references/design-system.md`. The cover and the closing slide have a fixed layout and are never redesigned.
-3. Validates the file, checks for text overflow and card collisions, and saves the `.pptx` next to its build script so later tweaks regenerate it in place.
+2. Generates a build script (with `pptxgenjs`, or `python-pptx` if the `pptx` skill is not installed) following `references/design-system.md`. The cover and the closing slide have a fixed layout and are never redesigned. Font sizes are large, for projection, with one row of 3 or 4 cards per slide.
+3. Validates the file, checks for text overflow and card collisions (on macOS, rendering through Keynote when installed), and saves the `.pptx` next to its build script so later tweaks regenerate it in place.
 
 ## Expected input
 

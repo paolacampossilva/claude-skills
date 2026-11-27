@@ -45,16 +45,22 @@ Don't mix families arbitrarily — they signal meaning across the deck.
 | Cover title | 31pt | bold | `navy` |
 | Cover eyebrow ("Sprint N") | 17pt | bold | `teal-dark` |
 | Cover team label | 20pt | regular | `navy` |
-| Cover description | 12.5pt | regular | `gray-text` |
-| Slide title | 30.5pt | bold | `navy` |
-| Slide subtitle (one line, under title) | 17.5pt | regular | `gray-text` |
-| Card number (inside icon circle) | 13.5pt | bold | `white` |
-| Card title | 14.5pt | bold | `navy` |
-| Card body | 12.5pt | regular | `gray-text` |
-| "Resultado" heading | 16.5pt | bold | `yellow` |
-| "Resultado" body | 16pt | regular | `white` |
-| Closing slide title | ~24pt | bold | `white` |
-| Closing slide body (names, team line) | 14–16pt | regular/bold | `white` |
+| Cover description | 18pt | regular | `gray-text` |
+| Slide title | 33pt | bold | `navy` |
+| Slide subtitle (one line, under title) | 21pt | regular | `gray-text` |
+| Card number (inside icon circle) | 16pt | bold | `white` (`navy` on yellow) |
+| Card title and diagram box title | 20pt | bold | `navy` |
+| Card body and diagram box body | 18pt | regular | `gray-text` |
+| Diagram connection label | 18pt | regular | `gray-text` |
+| Table column header | 20pt | bold | `white` |
+| Table cell | 18pt | regular (first column bold `navy`) | `gray-text` |
+| "Resultado" heading | 20pt | bold | `yellow` |
+| "Resultado" body | 20pt | regular | `white` |
+| Closing slide | see its own section | | |
+
+These sizes are the minimum. If content doesn't fit, shorten the text or add a
+slide, never shrink the font. Don't go above 20pt for card body text either,
+the slide turns into a block of text and loses its hierarchy.
 
 ## Slide types
 
@@ -78,7 +84,8 @@ box.
 - Right content panel: rect `x:5.85 y:0 w:7.48 h:7.5`, fill `bg-light`.
 - On the right panel: eyebrow "Sprint N" (`x:6.2 y:1.05`), title (`x:6.2
   y:1.5 w:6.5 h:1.6`, wraps to 2 lines), "<team label>" (`x:6.2 y:3.35`), one
-  short description paragraph (`x:6.2 y:3.9 w:5.9 h:1.1`).
+  short description paragraph (`x:6.2 y:3.9 w:5.9 h:1.1`, three lines at
+  most, about 150 characters).
 - Footer logos on the right panel (color versions, provided by the user), as
   boxes with the aspect ratio kept: second logo in `x:6.4 y:5.95 w:1.75
   h:0.4`, third in `x:10.1 y:5.75 w:2.0 h:0.83`.
@@ -91,23 +98,28 @@ The workhorse slide — use for most technical/process content.
   full-height vertical stripes at `x:0 w:0.23` fill `teal`, `x:0.23 w:0.1`
   fill `green`, `x:0.33 w:0.1` fill `yellow`.
 - Title: `x:0.72 y:0.36 w:11.9 h:0.62`, slide-title style.
-- Subtitle: `x:0.72 y:1.02 w:11.9 h:0.62`, one line, slide-subtitle style.
-- Card grid: up to 3 columns × 2 rows, each card `w:3.41 h:1.61`, columns at
-  `x: 0.72 / 4.87 / 9.08` (roughly, first row) and a slightly offset second
-  row (`x: 0.72 / 4.93 / 9.14`), rows at `y: 1.7–1.9` and `y: 3.9–4.1` — copy
-  the offsets loosely, exact alignment matters more than matching these to
-  the decimal. Each card: colored rounded-rect background (card fill +
-  border from the chosen family), a small circle (`0.34 × 0.34`, icon fill)
-  in the top-left corner with the card number centered in it, the card title
-  to the right of the circle, and 1–2 sentences of body text below,
-  contained inside the card — keep body text short, it will overflow a card
-  this size past ~120 characters.
+- Subtitle: `x:0.72 y:1.07 w:11.9 h:0.62`, one line, slide-subtitle style.
+- Card grid: one row of 3 or 4 cards spread over `x: 0.72–12.62` with a `0.3`
+  gap. More than 4 items go to a second slide, two rows don't fit at these
+  font sizes.
+
+  | Cards in the row | Width | `y` | Height | Body limit |
+  |---|---|---|---|---|
+  | 3 | ~3.77 | 2.0 | 3.45 | ~190 characters |
+  | 4 | ~2.75 | 1.9 | 3.8 | ~150 characters |
+
+  Each card: colored rounded-rect background (card fill + border from the
+  chosen family), a small circle (`0.42 × 0.42`, icon fill) at `+0.16, +0.23`
+  with the card number centered in it, the title to the right of the circle
+  (`x+0.68 y+0.08 w-0.78 h:0.72`, vertically centered, up to two lines) and
+  1–2 sentences of body text below (`x+0.2 y+0.98 w-0.36 h-1.08`).
 - Optional thin connector lines (`A2C4C9`) between cards to suggest a
   sequence — skip these if the cards aren't strictly ordered steps.
 - "Resultado" callout: navy rect pinned near the bottom, `x:0.75 y:5.88
-  w:11.83 h:1.29`. Inside: "Resultado" heading (yellow, bold) then 1–2
-  sentences of body text (white). Use this box for the takeaway/summary of
-  the slide's content — every content slide should end with one.
+  w:11.83 h:1.29`. Inside: "Resultado" heading (yellow, bold, `x:1.05
+  y:6.03`) then 1–2 sentences of body text (white, `x:1.05 y:6.45 w:11.2
+  h:0.7`, two lines at most). Use this box for the takeaway/summary of the
+  slide's content — every content slide should end with one.
 
 ### 3. Overview / objective slide (mini cards, no card fill tint)
 
@@ -126,7 +138,9 @@ Used to show how 2–4 modules or services connect (e.g. how three
 modules relate). Boxes (one per module, family-tinted per the
 same rules) connected by thin arrows/lines showing data or call direction.
 Label each connection briefly. Keep to a simple left-to-right or hub-and-
-spoke layout — don't try to fit more than 4–5 boxes on one diagram.
+spoke layout — don't try to fit more than 4–5 boxes on one diagram. At these
+font sizes a box needs about `w:3.1 h:1.76` for a two or three line body
+(`w:4.1 h:1.5` for two lines), and a connection label needs `w:3.5 h:0.75`.
 
 ### 5. Column / table slide
 
@@ -135,6 +149,10 @@ work fits in the existing processes) — a row of column headers, each with
 a short label and one sentence of body text underneath, all in one family
 color, plus an optional summary line at the bottom (not necessarily the
 full navy Resultado box — a lighter one-line note works here).
+
+For a row-by-row table (e.g. "Tema / Antes / Agora"): header at `y:1.8`
+`h:0.55`, rows `h:0.8` (two lines per cell), column widths adding up to
+~11.9, at most 6 rows and nothing below them.
 
 ### 6. Closing / "Agradecimentos" slide — fixed, reproduced exactly every time
 

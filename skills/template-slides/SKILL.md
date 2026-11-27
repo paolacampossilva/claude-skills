@@ -156,12 +156,11 @@ navy background) and the color version on light ones (cover footer).
    fallback path), at minimum run the two checks in "Verifying without a
    renderer" below.
 5. Convert to images and visually check every slide — text overflow inside
-   cards is the most common defect here, since card body text is fixed at a
-   small size (12.5pt) and long sentences will overflow a 3.41" × 1.61" card.
-   Shorten the text or split into more cards rather than shrinking the font
-   further. If no renderer is available (see "Verifying without a
-   renderer"), rely on that section's checks instead, and say so explicitly
-   when delivering the deck.
+   cards is the most common defect here, since the font sizes are large (18pt
+   card body) and long sentences will overflow the card. Shorten the text or
+   split into more slides, never shrink the font. If no renderer is available
+   (see "Verifying without a renderer"), rely on that section's checks
+   instead, and say so explicitly when delivering the deck.
 6. Deliver the final `.pptx`: in this environment, copy it to
    `/mnt/user-data/outputs` and call `present_files`. In Claude Code, save
    it in the folder the user names (ask; suggest `slides/`, and create it if
@@ -201,7 +200,12 @@ caixa de baixo") rather than a new deck. Don't rebuild from scratch:
 
 ## Verifying without a renderer
 
-Neither LibreOffice/`soffice` nor PowerPoint may be available. `qlmanage -t`
+Neither LibreOffice/`soffice` nor PowerPoint may be available. On macOS,
+first check `/Applications` for Keynote: it can export the whole deck to PDF
+through `osascript` (`open` the file, then `export theDoc to <path> as PDF`
+and `close theDoc saving no`). Use a new copy name on every render and export
+the opened document, not `front document`, reusing a name can return a stale
+render. Without Keynote, `qlmanage -t`
 on macOS (Keynote's QuickLook generator) renders **only the first slide** as
 a thumbnail — useful as a smoke test that shared helpers (used by every
 slide, including the cover) haven't regressed, but it says nothing about
